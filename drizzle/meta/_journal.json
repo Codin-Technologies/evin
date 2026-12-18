@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796813414201,
+      "tag": "0000_steep_spiral",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797069150807,
+      "tag": "0001_productive_kate_bishop",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797069150808,
+      "tag": "0002_remove_legacy_auth",
+      "breakpoints": true
+    }
+  ]
+}

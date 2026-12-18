@@ -1,0 +1,6 @@
+node_modules
+.next
+data/submissions.jsonl
+.env*.local
+.data
+storage

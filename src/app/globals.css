@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply font-sans text-evin-ink antialiased; }
+a:focus-visible, button:focus-visible { outline: 3px solid #F4A64B; outline-offset: 2px; }
+
+.client-logo-track {
+  animation: client-logo-scroll 45s linear infinite;
+}
+
+.client-logo-viewport:hover .client-logo-track {
+  animation-play-state: paused;
+}
+
+@keyframes client-logo-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-logo-track {
+    animation: none;
+  }
+}
