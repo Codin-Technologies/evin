@@ -4,3 +4,6 @@ data/submissions.jsonl
 .env*.local
 .data
 storage
+
+# Playwright CLI console logs and page snapshots (local testing only)
+.playwright-cli/
