@@ -12,19 +12,43 @@ npm test           # form validation tests
 ```
 Set `NEXT_PUBLIC_SITE_URL` (e.g. https://evin.ac.tz) for canonical URLs, sitemap and Open Graph.
 
-## What is included (Phase 1)
-Home, About, Programmes (directory + comparison), three programme landing pages
-(`/programmes/[slug]`), Learning Experience, Corporate Training, Research & Insights
-(filters + search), News & Events, Contact, Student Login placeholder, 404,
-`sitemap.xml`, `robots.txt`, page metadata and JSON-LD.
+## Public website (2026 redesign)
+Main navigation, as agreed with Evin: **About Evin** (dropdown), **Research & Insights**, **News & Events**,
+**Contact Us**, **Student Login**.
+
+| Route | Page |
+|---|---|
+| `/` | Home: intakes, the organisational challenge, three pathways, delivery model, frameworks, founder, impact, Roundtable, insights |
+| `/about` | Our story, vision and mission, founder profile |
+| `/about/approach` | The five delivery experiences, work-based projects, formats |
+| `/about/frameworks` | The four frameworks (diagrams redrawn as SVG in `src/components/Diagrams.tsx`) and books |
+| `/about/roundtable` | Managers Roundtable |
+| `/programmes`, `/programmes/[slug]` | Pathway overview, comparison and programme pages (listed under About Evin) |
+| `/insights` | Research & Insights, with the published reviews |
+| `/news-events` | Upcoming programme dates and recent publications |
+| `/contact` | Contact details and enquiry form |
+| `/student-portal` | "Coming soon" page for Student Login (not indexed) |
+
+`/learning-experience` and `/corporate-training` were retired and redirect to `/about/approach` (`next.config.mjs`).
+
+Design: Heebo (headings) and Open Sans (body) via `next/font`, matching the reference design the client chose; colours from the official logo, defined as
+`evin-*` tokens in `tailwind.config.ts`. Shared building blocks live in `src/components/ui.tsx`.
 
 ## Editing content
-- Programmes: `src/lib/programmes.ts` (fees, dates, audience, forms). One template renders all three.
-- Contact details, navigation: `src/lib/site.ts`.
+- Site-wide copy (challenges, pathways, experiences, founder, frameworks, books, event dates): `src/lib/content.ts`.
+- Programmes (fees, dates, audience): `src/lib/programmes.ts`. Keep `EVENTS` in `content.ts` in step with programme dates.
+- Contact details and navigation: `src/lib/site.ts`.
 - Published reports and case studies: `src/lib/insights.ts` (only items with `approved: true` appear).
-- Anything shown as "[To be confirmed by Evin]" is a placeholder: nothing has been invented.
+- Testimonials ("What Students Say" on the home page): `TESTIMONIALS` in `src/lib/content.ts`. Entries with
+  `sample: true` appear only in development; a production build hides them, and hides the whole section until at
+  least one real, consented quote exists. Optional background photo: `public/images/feedback-bg.jpg`.
+- Images: official logo `public/brand/evin-logo.png`, founder photo `public/people/edward-ndilanha.jpg`.
 
 ## Forms
+Website-only phase: the public forms (contact, programme registration, Roundtable) use `src/components/MailForm.tsx`,
+which validates in the browser and opens a pre-filled email to info@evin.ac.tz. Nothing is stored by the site.
+When the database is connected, `src/components/EnquiryForm.tsx` and the API below can replace it.
+
 Public enquiries post to `/api/enquiry`. Fields and rules live in `src/lib/forms.ts` and are
 validated on the server (required, email, phone, select options, length), with a honeypot
 and a per-IP rate limit. Enquiries and application/LMS data are stored in Supabase PostgreSQL.

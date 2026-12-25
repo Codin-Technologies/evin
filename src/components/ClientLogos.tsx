@@ -24,7 +24,7 @@ function LogoGroup({ hidden = false }: { hidden?: boolean }) {
             alt={hidden ? "" : logo.alt}
             width={180}
             height={72}
-            className="h-12 w-36 object-contain"
+            className="h-12 w-36 object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
             sizes="144px"
           />
         </div>
@@ -35,9 +35,9 @@ function LogoGroup({ hidden = false }: { hidden?: boolean }) {
 
 export function ClientLogos() {
   return (
-    <section aria-label="Organizations we have worked with" className="overflow-hidden bg-white py-8">
-      <h2 className="mb-6 text-center font-display text-sm font-semibold uppercase tracking-[.12em] text-evin-muted">
-        Some organisations we have worked with
+    <section aria-labelledby="clients" className="overflow-hidden border-b border-evin-line bg-white py-12">
+      <h2 id="clients" className="mb-8 text-center text-[12px] font-semibold uppercase tracking-[.18em] text-evin-soft">
+        Some of the organisations we have worked with
       </h2>
       <div className="client-logo-viewport">
         <div className="client-logo-track flex w-max">
