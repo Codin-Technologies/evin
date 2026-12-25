@@ -1,22 +1,24 @@
 import Link from "next/link";
 import { formatInsightDate, published } from "@/lib/insights";
 
-export function Latest() {
-  const items = published().slice(0, 3);
-  const cards = items.length ? items.map((i) => ({ k: i.slug, type: i.type, title: i.title, href: i.href, meta: `${formatInsightDate(i.date)} · ${i.industry}`, summary: i.summary, ph: false }))
-    : ["Case Study", "Report", "Case Study"].map((t, n) => ({ k: String(n), type: t, title: ["[Most recent title]", "[Second most recent title]", "[Third most recent title]"][n], href: undefined, meta: "[Date] · [Industry]", summary: "[Short summary to be supplied by Evin.]", ph: true }));
+export function Latest({ limit = 3 }: { limit?: number }) {
+  const items = published().slice(0, limit);
+  if (!items.length) return <p className="border-y border-evin-line py-10 text-evin-soft">New research and case studies will appear here.</p>;
   return (
-    <div className="max-w-[1000px] border-t border-evin-line">
-      {cards.map((c) => (
-        <article key={c.k} className="grid gap-3 border-b border-evin-line py-7 md:grid-cols-[180px_1fr] md:gap-8">
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-[.12em] text-evin-amber">{c.type}</div>
-            <div className="mt-2 text-[13px] font-medium text-evin-soft">{c.meta}</div>
+    <div className="grid gap-px overflow-hidden rounded-2xl bg-evin-line md:grid-cols-2">
+      {items.map((i) => (
+        <article key={i.slug} className="group relative flex flex-col bg-white p-8 md:p-10">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-semibold uppercase tracking-[.14em]">
+            <span className="text-evin-amber">{i.type}</span>
+            <span className="text-evin-soft">{formatInsightDate(i.date)}</span>
           </div>
-          <div>
-            <h3 className="font-display text-2xl font-bold leading-tight text-evin-blue">{c.href ? <Link href={c.href} className="hover:underline">{c.title}</Link> : c.title}</h3>
-            <p className="mt-3 max-w-[760px] text-[16px] leading-relaxed text-evin-muted">{c.summary}</p>
-            {c.href && <Link href={c.href} className="mt-4 inline-block font-semibold text-evin-blue underline underline-offset-4">Read the full review</Link>}
+          <h3 className="mt-5 font-display text-[26px] font-bold leading-snug text-evin-navy group-hover:text-evin-blue md:text-[30px]">
+            {i.href ? <Link href={i.href} className="after:absolute after:inset-0">{i.title}</Link> : i.title}
+          </h3>
+          <p className="mt-4 flex-1 leading-relaxed text-evin-muted">{i.summary}</p>
+          <div className="mt-6 flex items-center justify-between border-t border-evin-line pt-5 text-[14px]">
+            <span className="text-evin-soft">{i.industry}</span>
+            {i.href && <span aria-hidden className="font-semibold text-evin-blue">Read the review →</span>}
           </div>
         </article>
       ))}

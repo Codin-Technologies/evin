@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { PROGRAMMES } from "@/lib/programmes";
+import { published } from "@/lib/insights";
 import { SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/about", "/programmes", "/learning-experience", "/corporate-training", "/insights", "/news-events", "/contact"];
-  return [...pages, ...PROGRAMMES.map((p) => `/programmes/${p.slug}`)].map((u) => ({ url: `${SITE.url}${u}`, lastModified: new Date() }));
+  const pages = ["", "/about", "/about/approach", "/about/frameworks", "/about/roundtable", "/programmes", "/insights", "/news-events", "/contact"];
+  const insights = published().filter((i) => i.href).map((i) => i.href!);
+  return [...pages, ...insights].map((u) => ({ url: `${SITE.url}${u}`, lastModified: new Date() }));
 }
